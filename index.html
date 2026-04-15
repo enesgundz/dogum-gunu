@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>İyi ki Doğdun Sevgilim ❤️</title>
+  <meta name="description" content="Sana özel bir doğum günü sürprizi hazırladım">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background particles -->
+  <div id="particles" aria-hidden="true"></div>
+  <div id="floatingHearts" aria-hidden="true"></div>
+
+  <!-- ========== SECTION 1: INTRO ========== -->
+  <section id="intro" class="section active">
+    <div class="intro-content">
+      <div class="heart-container">
+        <div class="heart-beat">❤️</div>
+        <div class="heart-glow"></div>
+      </div>
+      <h1 class="intro-title" id="introTitle">
+        <span class="title-line title-line-1">İyi ki Doğdun</span>
+        <span class="title-line title-line-2">Sevgilim</span>
+      </h1>
+      <div class="intro-sparkles">
+        <span class="sparkle s1">✨</span>
+        <span class="sparkle s2">💫</span>
+        <span class="sparkle s3">✨</span>
+      </div>
+      <button id="startBtn" class="btn-magic" type="button">
+        <span class="btn-text">Sürprize Başla</span>
+        <span class="btn-icon">💝</span>
+        <div class="btn-shimmer"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 2: QUIZ ========== -->
+  <section id="quiz" class="section">
+    <div class="quiz-container">
+      <!-- Quiz Header -->
+      <div class="quiz-header" id="quizHeader">
+        <h2 class="quiz-main-title">Azıcık geçmişe gidelim sevgilim</h2>
+        <p class="quiz-subtitle">Bakalım bizi ne kadar tanıyorsun.<br>Bu sevgi yüzdemizi belirleyecek.</p>
+        <button id="quizStartBtn" class="btn-magic btn-small" type="button">
+          <span class="btn-text">Hazırım!</span>
+          <span class="btn-icon">💕</span>
+          <div class="btn-shimmer"></div>
+        </button>
+      </div>
+
+      <!-- Quiz Game -->
+      <div class="quiz-game" id="quizGame" style="display:none;">
+        <!-- Progress -->
+        <div class="progress-wrapper">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">1 / 17</span>
+        </div>
+
+        <!-- Question Card -->
+        <div class="quiz-card" id="quizCard">
+          <div class="card-inner">
+            <div class="quiz-image-wrap">
+              <img id="quizImage" src="" alt="Anı fotoğrafı" class="quiz-image">
+              <div class="image-overlay"></div>
+            </div>
+            <div class="quiz-body">
+              <h3 class="quiz-question" id="quizQuestion"></h3>
+              <div class="quiz-options" id="quizOptions"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- "Sonucu Gör" Button (shown after last question) -->
+        <div class="see-result-wrap" id="seeResultWrap" style="display:none;">
+          <p class="see-result-text">Tüm soruları cevapladın! 🎉</p>
+          <button id="seeResultBtn" class="btn-magic btn-result" type="button">
+            <span class="btn-text">Sonucu Gör</span>
+            <span class="btn-icon">💖</span>
+            <div class="btn-shimmer"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 3: RESULTS ========== -->
+  <section id="results" class="section">
+    <div class="results-content">
+      <h2 class="results-title">Sevgi Yüzdemiz</h2>
+      
+      <div class="score-circle-wrap">
+        <svg class="score-circle" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ff6b9d"/>
+              <stop offset="50%" style="stop-color:#e91e63"/>
+              <stop offset="100%" style="stop-color:#ff4081"/>
+            </linearGradient>
+          </defs>
+          <circle class="circle-bg" cx="100" cy="100" r="85" />
+          <circle class="circle-fill" id="circleFill" cx="100" cy="100" r="85" />
+        </svg>
+        <div class="score-number">
+          <span id="scorePercent">0</span><span class="percent-sign">%</span>
+        </div>
+      </div>
+
+      <div class="results-divider">
+        <span>❤️</span>
+      </div>
+
+      <!-- Personal Message -->
+      <div class="personal-message" id="personalMessage" style="display:none;">
+        <div class="message-card">
+          <p>Aşkım, sevgi yüzdemizi merak ediyorsan burası onun test edildiği yer değil. Hiçbir yer değil. Sorulara kaç doğru kaç yanlış fonksiyonu dahi eklemedim. Çünkü bizim sevgimiz kaç soruya doğru cevap verdiğini bırak, kimsenin, bizim bile ölçemeyeceğimiz kadar büyük.</p>
+
+          <p>Bugün senin doğum günün ama sanki benim doğum günüm gibi hissediyorum çünkü sen bana bu hayatta verilmiş en güzel hediyesin. Hayatıma gelişinle her şey değişti; en sıradan ya da en can sıkıcı günler bile seninle anlam kazandı. Senin varlığın içimi huzurla dolduran, kalbimi hissettiren, yüzümü güldüren en güzel mucize.</p>
+
+          <p>Senin sevgini gördüğüm günden beri kendimi hiç olmadığım kadar ait, hiç olmadığım kadar tamamlanmış hissediyorum. Sana hiç kimseye açamadığım içimi açıyorum, kimseye diyemediğim en ufak güzel sözü bile sana sevgimin %0.00001'ini dahi ifade edemese bile söyleyebiliyorum. İyi ki varsın sevgilim, iyi ki benim hayatım oldun, iyi ki kalbime sıp yerleştin. Sen sadece sevdiğim insan değil, aynı zamanda huzurlu olduğum yer ve en güzel hayalimsin.</p>
+
+          <p>Seninle geçen her anı kalbimde ayrı bir yere koyuyorum. Sesin, gülüşün, bana bakışın, beni anlama şeklin… Hepsi benim için o kadar kıymetli ki. Bazen seni ne kadar çok sevdiğimi anlatacak kelime bulamıyorum. Hatta bazen değil sana ne söylersem söyleyeyim sevgimi tam olarak ifade etmem imkansız çünkü bu sevgi bir cümleye, bir güne, bir mesaja sığmayacak kadar çok çok çokkkkk büyük.</p>
+
+          <p>Sen benim için sadece sevgili değil, her günüme anlam olan, kalbimin içinde her yerinde yaşayan tek şeysin. Ben, her yaşında, her anında, her sevincinde, her zorluğunda yanında olayım. Elini tuttuğumda içinin rahat ettiği, baktığında sevgiyi gördüğün kişi hep ben olayım. Çünkü ben seni sadece bugün değil, her gün, her halinle, her yaşınla çok seviyorum.</p>
+
+          <p>İyi ki doğdun benim güzel sevgilim. İyi ki bu dünyaya geldin de benim dünyam oldun. Seninle kutlanacak daha çok doğum günü, yenilecek daha çok pasta <em>(ama frambuazlı)</em>, biriktirilecek daha çok anı var. Ve ben hepsinde senin yanında olmak istiyorum.</p>
+
+          <p>Doğum günün kutlu olsun hayatımın aşkııııı. Seni tarif edemeyeceğim kadar çok, vazgeçemeyeceğim kadar derin, her geçen gün daha da fazla seviyorum. Hatta her geçen saniye ve sen bu mesajı okurken sevgim çok çokkkk katlanıyor bileee.</p>
+
+          <p>İyi ki varsın. İyi ki benimsin. Sonsuzluk yetse, sana olan sevgimi ancak o kadar sürede anlatabilirim. 🤍</p>
+
+          <p class="message-signature">Seni senden ve herkesten çok seven sevgilin ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
